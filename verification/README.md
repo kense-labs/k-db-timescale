@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `e51b84d87cbac31fb39a1966cf24d8a6bd6dfc0a`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `abbacc8bb78f1e86a56418d8eff018fe04a6bd9f`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为TimescaleDB time_bucket 超表时序分桶聚合器，按正桶宽将非负时间戳对齐至桶起点并统计目标桶总和。
 - [独立判据及枚举](model.k) 生成 28 个观察值，期望为真的有 14 个，为假的有 14 个。
 - 输入边界为桶宽 0..4、目标桶索引 0..3 与采样集合共 40 组超表分桶查询。
-- 契约文件 SHA-256 为 `ad9515e2ccd77bc02b4cdb2bd9862072260f5bcc6310abb860c9133ed67cd878`。
+- 契约文件 SHA-256 为 `f2ec958a2e87f5e28ae1c9fe86ce34c073f5e7319a36b25576b34de9b863fa01`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `        if core::bucket_start(ht.ts[i], width) == target_bucket {` 改为 `        if core::bucket_start(ht.ts[i], width) <= target_bucket {` 后，第 8 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `        if db_timescale_core::bucket_start(ht.ts[i], width) == target_bucket {` 改为 `        if db_timescale_core::bucket_start(ht.ts[i], width) <= target_bucket {` 后，第 8 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 

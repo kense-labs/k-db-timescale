@@ -1,6 +1,6 @@
 # k-db-timescale
 
-K0655 · 时序扩展接口 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0655 · 时序扩展接口 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 TimescaleDB time_bucket 超表时序分桶聚合器，按正桶宽将非负时间戳对齐至桶起点并统计目标桶总和。
 
@@ -11,7 +11,7 @@ TimescaleDB time_bucket 超表时序分桶聚合器，按正桶宽将非负时�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import db_timescale;`：
 
 ```sh
-k add kense-labs/k-db-timescale --version "^0.1.0"
+k add kense-labs/k-db-timescale --version "^0.1.1"
 k lock
 k audit
 ```
