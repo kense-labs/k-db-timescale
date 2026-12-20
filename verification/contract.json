@@ -1,0 +1,8 @@
+{
+  "scope": "TimescaleDB time_bucket 超表时序分桶聚合器，按正桶宽将非负时间戳对齐至桶起点并统计目标桶总和。",
+  "domain": "桶宽 0..4、目标桶索引 0..3 与采样集合共 40 组超表分桶查询。",
+  "mutant": [
+    "        if core::bucket_start(ht.ts[i], width) == target_bucket {",
+    "        if core::bucket_start(ht.ts[i], width) <= target_bucket {"
+  ]
+}
