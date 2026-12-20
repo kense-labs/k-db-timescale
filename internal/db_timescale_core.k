@@ -1,4 +1,4 @@
-namespace core;
+namespace db_timescale_core;
 
 import std;
 

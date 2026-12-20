@@ -1,7 +1,7 @@
 namespace db_timescale;
 
 import std;
-import .internal.core;
+import .internal.db_timescale_core;
 
 struct HyperTable {
     len: i64     = 0,
@@ -37,7 +37,7 @@ fn bucket_query(ht: HyperTable&, req_id: i64, width: i64, target_bucket: i64) ->
     var rows: i64 = 0;
     var sum:  i64 = 0;
     for i in 0..ht.len {
-        if core::bucket_start(ht.ts[i], width) == target_bucket {
+        if db_timescale_core::bucket_start(ht.ts[i], width) == target_bucket {
             rows += 1;
             sum += ht.val[i];
         }
