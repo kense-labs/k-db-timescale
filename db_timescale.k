@@ -17,20 +17,20 @@ struct BucketAgg {
     bucket_sum: i64  = 0,
 }
 
-fn timescale_diagnostic(rc: i64) -> const u8[:] {
+inline fn timescale_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "invalid bucket width or target bucket alignment";
 }
 
-fn insert_row(ht: HyperTable&, ts: i64, val: i64) -> bool {
+inline fn insert_row(ht: HyperTable&, ts: i64, val: i64) -> bool {
     if ht.len >= 16 || ts < 0 { return false; }
-    ht.ts[ht.len] = ts;
-    ht.val[ht.len] = val;
+    ht.ts[(ht.len) & 15] = ts;
+    ht.val[(ht.len) & 15] = val;
     ht.len += 1;
     return true;
 }
 
-fn bucket_query(ht: HyperTable&, req_id: i64, width: i64, target_bucket: i64) -> BucketAgg {
+inline fn bucket_query(ht: HyperTable&, req_id: i64, width: i64, target_bucket: i64) -> BucketAgg {
     if req_id <= 0 || width <= 0 || target_bucket < 0 || (target_bucket % width) != 0 {
         return BucketAgg { ok: false, rc: 1, req_id: req_id, rows: 0, bucket_sum: 0 };
     }
@@ -39,7 +39,7 @@ fn bucket_query(ht: HyperTable&, req_id: i64, width: i64, target_bucket: i64) ->
     for i in 0..ht.len {
         if db_timescale_core::bucket_start(ht.ts[i], width) == target_bucket {
             rows += 1;
-            sum += ht.val[i];
+            sum += ht.val[(i) & 15];
         }
     }
     return BucketAgg { ok: true, rc: 0, req_id: req_id, rows: rows, bucket_sum: sum };
